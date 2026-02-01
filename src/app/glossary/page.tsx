@@ -183,14 +183,14 @@ export default function GlossaryPage() {
       </p>
 
       {/* Search and Filter */}
-      <div className="not-prose flex flex-col sm:flex-row gap-4 my-6">
-        <div className="relative flex-1">
+      <div className="not-prose flex flex-col gap-3 sm:gap-4 my-4 sm:my-6">
+        <div className="relative">
           <input
             type="text"
             placeholder="Search terms..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 text-sm rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+            className="w-full h-10 sm:h-11 pl-10 pr-4 text-sm sm:text-base rounded-lg border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:border-gray-700 dark:bg-gray-800 dark:text-white"
           />
           <svg
             className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
@@ -206,13 +206,14 @@ export default function GlossaryPage() {
             />
           </svg>
         </div>
-        <div className="flex flex-wrap gap-2">
+        {/* Horizontally scrollable on mobile */}
+        <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
           <button
             onClick={() => setSelectedCategory(null)}
-            className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+            className={`flex-shrink-0 px-3 py-2 text-sm rounded-lg transition-colors active:scale-95 ${
               !selectedCategory
                 ? "bg-blue-600 text-white"
-                : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 active:bg-gray-300 dark:active:bg-gray-600"
             }`}
           >
             All
@@ -221,10 +222,10 @@ export default function GlossaryPage() {
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+              className={`flex-shrink-0 px-3 py-2 text-sm rounded-lg transition-colors whitespace-nowrap active:scale-95 ${
                 selectedCategory === category
                   ? "bg-blue-600 text-white"
-                  : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 active:bg-gray-300 dark:active:bg-gray-600"
               }`}
             >
               {category}

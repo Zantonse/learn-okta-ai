@@ -84,8 +84,15 @@ export function Notepad() {
     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
-  // Calculate responsive width
-  const panelWidth = typeof window !== "undefined" && window.innerWidth < 640 ? "100%" : `${width}px`;
+  // Track window width for responsive behavior
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   return (
     <>
@@ -105,7 +112,7 @@ export function Notepad() {
       {/* Notepad Panel */}
       <div
         ref={panelRef}
-        style={{ width: panelWidth }}
+        style={{ width: isMobile ? "100%" : `${width}px` }}
         className={`fixed top-0 right-0 h-full bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700 shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
